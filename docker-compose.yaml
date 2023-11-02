@@ -1,0 +1,9 @@
+version: '3'
+
+services:
+  web:
+    build: . /app
+    command: sh -c "uvicorn app.app:app --reload"
+    ports:
+      - 8000:8000
+      
