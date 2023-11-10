@@ -3,8 +3,6 @@ from fastapi import FastAPI, HTTPException, Depends
 import json
 from fastapi.middleware.cors import CORSMiddleware
 from  .models import KeyLock
-import uvicorn
-
 
 app = FastAPI()
 
@@ -123,4 +121,7 @@ async def verify_and_toggle_lock(id:int, keylock:KeyLock):
     return {"keys": [key for key in keylocks if key["id"] == id]}
     
     
-uvicorn.run(app, host="0.0.0.0", port=5000)
+
+if __name__ == "__main__":
+    import uvicorn
+    uvicorn.run(app, host="0.0.0.0", port=5000)
