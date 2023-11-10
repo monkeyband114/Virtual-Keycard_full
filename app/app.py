@@ -1,3 +1,4 @@
+import socket
 from fastapi import FastAPI, HTTPException, Depends
 import json
 from fastapi.middleware.cors import CORSMiddleware
@@ -5,8 +6,20 @@ from  .models import KeyLock
 
 app = FastAPI()
 
+def get_local_ip():
+    s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM) 
+    s.connect(("8.8.8.8", 80))
+    local_ip = s.getsockname()[0]
+    s.close()
+    return local_ip
 
-origins = ["*"]
+local_ip = get_local_ip()
+print(local_ip)
+origins = [
+    f"http://{local_ip}"
+]
+
+
 app.add_middleware(
     CORSMiddleware,
     allow_origins=origins,
@@ -109,6 +122,6 @@ async def verify_and_toggle_lock(id:int, keylock:KeyLock):
     
     
 
-if __name__ == "__main__":
-    import uvicorn
-    uvicorn.run(app, host="0.0.0.0", port=5000)
+# if __name__ == "__main__":
+#     import uvicorn
+#     uvicorn.run(app, host="0.0.0.0", port=5000)
