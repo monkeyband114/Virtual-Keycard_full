@@ -54,7 +54,7 @@ def getLock(locked:bool):
         return True
     
     
-@app.get("/")
+@app.get("/token")
 async def get_all_Tokens():
     db = read_db()
     return db
@@ -108,6 +108,7 @@ async def verify_and_toggle_lock(id:int, keylock:KeyLock):
                 print(keylocka["doorno"])
                 data = {"token": keylock.token, "locked":getLock(keylocka["locked"]), "doorno": keylock.doorno}
                 db["keylocks"][id-1].update(data)
+                
                 write_db(db)
             elif value == False:
                  raise HTTPException(status_code=401, detail="Access token is not valid")
